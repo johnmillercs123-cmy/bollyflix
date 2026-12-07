@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bollyflix - Download Dual Audio Movies, Hindi Dubbed HD Releases & Web Series</title>
+  <meta name="description" content="Bollyflix is a fast, mobile-friendly movie download directory for Bollywood films, Hollywood Hindi dubbed releases, South Indian blockbusters, and full web series seasons in 480p, 720p, and 1080p." />
+  <meta name="keywords" content="Bollyflix, bollyflix download, dual audio movies, hindi dubbed movies, 1080p movie files, south indian hindi dubbed, web series full season download, 480p 720p mkv files" />
+  <style>
+    :root {
+      --bg-body: #0b0e14;
+      --bg-surface: #141923;
+      --bg-surface-hover: #1c2331;
+      --bg-header: #0f131a;
+      --border-color: #263042;
+      --accent-primary: #e50914;
+      --accent-hover: #ff1e27;
+      --accent-secondary: #f59e0b;
+      --accent-blue: #38bdf8;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --badge-green: #10b981;
+      --radius: 8px;
+      --transition: all 0.22s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Top Notice Ticker */
+    .notice-bar {
+      background: linear-gradient(90deg, #7f1d1d, #b91c1c, #7f1d1d);
+      color: #ffffff;
+      font-size: 0.82rem;
+      text-align: center;
+      padding: 0.45rem 1rem;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+    }
+
+    .notice-bar span {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 0.12rem 0.45rem;
+      border-radius: 4px;
+      margin-right: 0.4rem;
+      font-weight: 700;
+      color: #fde047;
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: var(--bg-header);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .header-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0.85rem 4%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+    }
+
+    .brand-icon {
+      background: var(--accent-primary);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 900;
+      box-shadow: 0 0 12px rgba(229, 9, 20, 0.5);
+    }
+
+    .brand span.highlight {
+      color: var(--accent-primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: var(--transition);
+      padding: 0.35rem 0;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ffffff;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .bookmark-toggle {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: var(--transition);
+    }
+
+    .bookmark-toggle:hover,
+    .bookmark-toggle.active {
+      border-color: var(--accent-secondary);
+      color: var(--accent-secondary);
+    }
+
+    .bookmark-count {
+      background: var(--accent-primary);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 0.1rem 0.42rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: #fff;
+      padding: 0.45rem 0.7rem;
+      border-radius: 6px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* Search & Advanced Filter Toolbar */
+    .search-banner {
+      background: radial-gradient(circle at top center, #1c2436 0%, var(--bg-body) 75%);
+      padding: 1.75rem 4% 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .search-container {
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+
+    .search-bar-wrap {
+      display: flex;
+      max-width: 760px;
+      margin: 0 auto 1.2rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 0.35rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .search-bar-wrap:focus-within {
+      border-color: var(--accent-primary);
+    }
+
+    .search-bar-wrap input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.98rem;
+      outline: none;
+    }
+
+    .clear-search {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0 0.7rem;
+      cursor: pointer;
+      font-size: 1rem;
+      display: none;
+    }
+
+    .search-btn {
+      background: var(--accent-primary);
+      color: #ffffff;
+      border: none;
+      padding: 0.65rem 1.35rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .search-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Quick Category Pills (Bollyflix style) */
+    .category-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .cat-pill {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 0.4rem 0.85rem;
+      border-radius: 5px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .cat-pill:hover {
+      background: var(--bg-surface-hover);
+      color: #ffffff;
+      border-color: #3e4c66;
+    }
+
+    .cat-pill.active {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    /* Advanced Filter Controls */
+    .filter-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 0.65rem;
+      background: var(--bg-surface);
+      padding: 0.85rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-color);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .filter-group label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .filter-group select {
+      background: var(--bg-body);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 0.5rem 0.65rem;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .filter-group select:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .reset-filters-btn {
+      background: transparent;
+      border: 1px dashed var(--border-color);
+      color: var(--text-muted);
+      border-radius: 5px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.5rem;
+      align-self: flex-end;
+      height: 36px;
+      transition: var(--transition);
+    }
+
+    .reset-filters-btn:hover {
+      border-color: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    /* Main Container */
+    .main-wrap {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 1.5rem 4% 3rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.15rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 20px;
+      background: var(--accent-primary);
+      border-radius: 2px;
+    }
+
+    .results-info {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Movie Cards Grid */
+    .movie-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .movie-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .movie-card:hover {
+      transform: translateY(-4px);
+      border-color: #3f4e6b;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    .poster-box {
+      position: relative;
+      height: 280px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-size: cover;
+      background-position: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .poster-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.4rem;
+    }
+
+    .quality-tag {
+      background: rgba(11, 14, 20, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fde047;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      letter-spacing: 0.3px;
+    }
+
+    .save-btn {
+      background: rgba(11, 14, 20, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .save-btn.saved {
+      background: var(--accent-secondary);
+      color: #0b0e14;
+      border-color: var(--accent-secondary);
+    }
+
+    .poster-center-art {
+      text-align: center;
+      padding: 0.5rem;
+    }
+
+    .poster-monogram {
+      font-size: 2.3rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
+    }
+
+    .poster-sub {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: rgba(255, 255, 255, 0.75);
+      margin-top: 0.25rem;
+    }
+
+    .poster-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .audio-pill {
+      background: var(--accent-primary);
+      color: #fff;
+      padding: 0.18rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .imdb-pill {
+      background: rgba(11, 14, 20, 0.88);
+      color: #fbbf24;
+      padding: 0.18rem 0.45rem;
+      border-radius: 4px;
+    }
+
+    .card-content {
+      padding: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.38;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-title:hover {
+      color: var(--accent-blue);
+      cursor: pointer;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .card-tags span {
+      background: var(--bg-body);
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+    }
+
+    .card-action-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #ffffff;
+      border: none;
+      padding: 0.6rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-top: 0.35rem;
+    }
+
+    .card-action-btn:hover {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .page-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .page-btn:hover:not(:disabled) {
+      border-color: var(--accent-primary);
+    }
+
+    .page-btn.active {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #fff;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Modal for Download Links & Details */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 13, 0.85);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 2000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal-header-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      padding-right: 2.2rem;
+      margin-bottom: 0.75rem;
+      color: #ffffff;
+    }
+
+    .modal-specs {
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.9rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.6rem;
+      font-size: 0.84rem;
+      margin-bottom: 1rem;
+    }
+
+    .modal-specs div strong {
+      color: var(--accent-blue);
+    }
+
+    .modal-synopsis {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .dl-options-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+      color: #fde047;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .dl-tier-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .dl-tier {
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .dl-tier-info {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .dl-tier-info small {
+      display: block;
+      color: var(--text-muted);
+      font-weight: 400;
+      font-size: 0.78rem;
+    }
+
+    .dl-server-btns {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .server-btn {
+      background: var(--badge-green);
+      color: #052e16;
+      border: none;
+      padding: 0.45rem 0.85rem;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .server-btn.mirror {
+      background: var(--accent-blue);
+      color: #082f49;
+    }
+
+    .server-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    /* Request Title Form & SEO Directory Info */
+    .bottom-sections {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .panel-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+    }
+
+    .panel-card h2,
+    .panel-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+      color: #ffffff;
+    }
+
+    .request-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .request-form input,
+    .request-form select {
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      color: #ffffff;
+      padding: 0.6rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .request-form button {
+      background: var(--accent-primary);
+      color: #ffffff;
+      border: none;
+      padding: 0.65rem;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .request-feedback {
+      font-size: 0.82rem;
+      color: var(--badge-green);
+      display: none;
+    }
+
+    .seo-copy p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: #1e293b;
+      border-left: 4px solid var(--badge-green);
+      color: #ffffff;
+      padding: 0.75rem 1.1rem;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      transform: translateY(120%);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 3000;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-header);
+      border-top: 1px solid var(--border-color);
+      padding: 1.75rem 4%;
+      text-align: center;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    /* Mobile Responsive Rules */
+    @media (max-width: 860px) {
+      .bottom-sections {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .mobile-menu-btn {
+        display: inline-block;
+      }
+
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--border-color);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .movie-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.85rem;
+      }
+
+      .poster-box {
+        height: 220px;
+        padding: 0.75rem;
+      }
+
+      .poster-monogram {
+        font-size: 1.65rem;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .movie-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="notice-bar">
+    <span>BOOKMARK</span> Always access the official <strong>Bollyflix</strong> directory for verified 480p, 720p &amp; 1080p Dual Audio movie files and full web series packs.
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <a href="#" class="brand" onclick="resetAll()">
+        <span class="brand-icon">B</span>
+        Bolly<span class="highlight">flix</span>
+      </a>
+
+      <button class="mobile-menu-btn" aria-label="Toggle Menu" onclick="toggleMobileNav()">&#9776;</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#" class="active" onclick="selectCategory('All', this)">Home</a></li>
+        <li><a href="#" onclick="selectCategory('Bollywood', this)">Bollywood</a></li>
+        <li><a href="#" onclick="selectCategory('Hollywood Hindi', this)">Hollywood Hindi</a></li>
+        <li><a href="#" onclick="selectCategory('South Hindi Dubbed', this)">South Dubbed</a></li>
+        <li><a href="#" onclick="selectCategory('Web Series', this)">Web Series</a></li>
+        <li><a href="#" onclick="selectCategory('1080p BluRay', this)">1080p HD</a></li>
+      </ul>
+
+      <div class="header-actions">
+        <button class="bookmark-toggle" id="watchlistBtn" onclick="toggleWatchlistView()">
+          &#9733; Saved <span class="bookmark-count" id="savedCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="search-banner">
+    <div class="search-container">
+      <div class="search-bar-wrap">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search Bollywood, Dual Audio, South Hindi Dubbed, Web Series, or year..."
+          oninput="handleSearchInput()"
+        />
+        <button class="clear-search" id="clearSearchBtn" onclick="clearSearch()" title="Clear Search">&#10005;</button>
+        <button class="search-btn" onclick="applyFilters()">Search</button>
+      </div>
+
+      <div class="category-strip" id="categoryStrip">
+        <button class="cat-pill active" data-cat="All" onclick="selectCategory('All', this)">All Releases</button>
+        <button class="cat-pill" data-cat="Dual Audio" onclick="selectCategory('Dual Audio', this)">Dual Audio [Hindi-Eng]</button>
+        <button class="cat-pill" data-cat="Bollywood" onclick="selectCategory('Bollywood', this)">Bollywood Movies</button>
+        <button class="cat-pill" data-cat="Hollywood Hindi" onclick="selectCategory('Hollywood Hindi', this)">Hollywood Hindi</button>
+        <button class="cat-pill" data-cat="South Hindi Dubbed" onclick="selectCategory('South Hindi Dubbed', this)">South Hindi Dubbed</button>
+        <button class="cat-pill" data-cat="Web Series" onclick="selectCategory('Web Series', this)">Web Series</button>
+        <button class="cat-pill" data-cat="1080p BluRay" onclick="selectCategory('1080p BluRay', this)">1080p HEVC</button>
+      </div>
+
+      <div class="filter-controls">
+        <div class="filter-group">
+          <label for="genreFilter">Genre</label>
+          <select id="genreFilter" onchange="applyFilters()">
+            <option value="All">All Genres</option>
+            <option value="Action">Action</option>
+            <option value="Thriller">Thriller</option>
+            <option value="Sci-Fi">Sci-Fi</option>
+            <option value="Crime">Crime</option>
+            <option value="Drama">Drama</option>
+            <option value="Comedy">Comedy</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="yearFilter">Release Year</label>
+          <select id="yearFilter" onchange="applyFilters()">
+            <option value="All">All Years</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="qualityFilter">Resolution / Print</label>
+          <select id="qualityFilter" onchange="applyFilters()">
+            <option value="All">All Resolutions</option>
+            <option value="1080p">1080p Full HD</option>
+            <option value="720p">720p HD</option>
+            <option value="480p">480p Compact</option>
+            <option value="WEB-DL">WEB-DL</option>
+            <option value="BluRay">BluRay</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="sortFilter">Sort By</label>
+          <select id="sortFilter" onchange="applyFilters()">
+            <option value="latest">Latest Additions</option>
+            <option value="rating">Highest IMDb Rating</option>
+            <option value="year">Newest Release Year</option>
+            <option value="az">Title (A - Z)</option>
+          </select>
+        </div>
+
+        <button class="reset-filters-btn" onclick="resetAll()">Reset All Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-wrap">
+    <div class="section-header">
+      <h1 class="section-title" id="gridHeading">Latest HD Movies &amp; Dual Audio Releases</h1>
+      <span class="results-info" id="resultsCount">Showing 0 titles</span>
+    </div>
+
+    <div class="movie-grid" id="movieGrid"></div>
+
+    <div class="pagination" id="paginationControls"></div>
+
+    <section class="bottom-sections">
+      <div class="panel-card">
+        <h3>Request a Movie or Web Series</h3>
+        <form class="request-form" onsubmit="submitRequest(event)">
+          <input type="text" id="reqTitle" placeholder="Enter Movie or Series Name (e.g. Kalki 2898 AD)" required />
+          <select id="reqLang">
+            <option value="Dual Audio (Hindi + English)">Dual Audio (Hindi + English)</option>
+            <option value="Hindi Dubbed">Hindi Dubbed</option>
+            <option value="Original Hindi">Original Hindi</option>
+            <option value="Multi Audio">Multi Audio</option>
+          </select>
+          <button type="submit">Submit File Request</button>
+          <div class="request-feedback" id="reqFeedback">Request logged! Our indexers will add the download links shortly.</div>
+        </form>
+      </div>
+
+      <div class="panel-card seo-copy">
+        <h2>About Bollyflix HD Movie &amp; Web Series Directory</h2>
+        <p>
+          <strong>Bollyflix</strong> organizes high-definition Bollywood movies, Hollywood dual audio releases, South Indian Hindi dubbed films, and full-season web series into clean, searchable categories. Every listing provides transparent file sizes, audio track details, and subtitle specifications across 480p, 720p, and 1080p x264/HEVC formats.
+        </p>
+        <p>
+          Use the instant search bar, resolution filters, or personal saved list to locate single-click MKV and MP4 files optimized for mobile phones, tablets, and desktop media players without broken links or clutter.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Download & File Info Modal -->
+  <div class="modal-backdrop" id="movieModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close Modal">&#10005;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastMsg"></div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="#" onclick="resetAll()">Home</a>
+      <a href="#" onclick="selectCategory('Dual Audio', null)">Dual Audio</a>
+      <a href="#" onclick="selectCategory('South Hindi Dubbed', null)">South Hindi Dubbed</a>
+      <a href="#" onclick="selectCategory('Web Series', null)">Web Series Packs</a>
+      <a href="#reqTitle">Request File</a>
+    </div>
+    <p>&copy; 2026 Bollyflix. All rights reserved. Fast Dual Audio Movies, Hindi Dubbed Releases &amp; Web Series Directory.</p>
+  </footer>
+
+  <script>
+    const catalog = [
+      {
+        id: 1,
+        fullTitle: "Download Shadow Protocol (2026) Dual Audio [Hindi-English] WEB-DL 480p [420MB] | 720p [1.1GB] | 1080p [2.4GB]",
+        shortTitle: "Shadow Protocol",
+        monogram: "SP 26",
+        year: "2026",
+        rating: 8.4,
+        categories: ["Dual Audio", "Hollywood Hindi", "1080p BluRay"],
+        genre: "Action",
+        audio: "Hindi DD5.1 + English",
+        print: "WEB-DL",
+        resolutions: ["480p", "720p", "1080p"],
+        gradient: "linear-gradient(135deg, #1e293b 0%, #991b1b 100%)",
+        synopsis: "An undercover intelligence operative races across three continents to intercept a rogue satellite network before a global blackout is triggered.",
+        files: [
+          { label: "480p x264 [420 MB]", detail: "Dual Audio [Hindi-Eng] • ESubs • MKV" },
+          { label: "720p 10Bit HEVC [1.1 GB]", detail: "Dual Audio [Hindi-Eng] • ESubs • MKV" },
+          { label: "1080p Full HD [2.4 GB]", detail: "Hindi DD5.1 + Eng • ESubs • MKV" }
+        ]
+      },
+      {
+        id: 2,
+        fullTitle: "Download AgniPath: The Final Roar (2026) Hindi Dubbed South Movie HDRip 480p [480MB] | 720p [1.3GB] | 1080p [2.8GB]",
+        shortTitle: "AgniPath: The Final Roar",
+        monogram: "AGNI",
+        year: "2026",
+        rating: 8.7,
+        categories: ["South Hindi Dubbed", "1080p BluRay"],
+        genre: "Action",
+        audio: "Hindi (ORG Dub) + Telugu",
+        print: "WEB-DL",
+        resolutions: ["480p", "720p", "1080p"],
+        gradient: "linear-gradient(135deg, #451a03 0%, #b45309 100%)",
+        synopsis: "When a coastal port syndicate threatens his ancestral village, a fearless dockworker rises to dismantle an empire built on corruption.",
+        files: [
+          { label: "480p x264 [480 MB]", detail: "Original Hindi Dub • ESubs • MKV" },
+          { label: "720p HD [1.3 GB]", detail: "Hindi + Telugu Dual Audio • MKV" },
+          { label: "1080p Full HD [2.8 GB]", detail: "Hindi DD5.1 + Telugu • ESubs • MKV" }
+        ]
+      },
+      {
+        id: 3,
+        fullTitle: "Download Mumbai Crime Files (Season 2) Hindi Complete Web Series WEB-DL 720p [2.1GB] | 1080p [4.6GB] All Episodes",
+        shortTitle: "Mumbai Crime Files S02",
+        monogram: "MCF S2",
+        year: "2026",
+        rating: 8.9,
+        categories: ["Web Series", "Bollywood"],
+        genre: "Crime",
+        audio: "Hindi (Original)",
+        print: "WEB-DL",
+        resolutions: ["720p", "1080p"],
+        gradient: "linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%)",
+        synopsis: "Season 2 follows a specialized task force tracking a high-stakes financial syndicate operating across Mumbai's underground networks.",
+        files: [
+          { label: "720p Complete Season Pack [2.1 GB]", detail: "Episodes 1-8 Combined • Hindi • ESubs" },
+          { label: "1080p Complete Season Pack [4.6 GB]", detail: "Episodes 1-8 Full HD • Hindi DD5.1" }
+        ]
+      },
+      {
+        id: 4,
+        fullTitle: "Download Astral Horizon (2025) Dual Audio [Hindi-English] BluRay 480p [390MB] | 720p [980MB] | 1080p [2.2GB]",
+        shortTitle: "Astral Horizon",
+        monogram: "AH 25",
+        year: "2025",
+        rating: 8.1,
+        categories: ["Dual Audio", "Hollywood Hindi", "1080p BluRay"],
+        genre: "Sci-Fi",
+        audio: "Hindi + English",
+        print: "BluRay",
+        resolutions: ["480p", "720p", "1080p"],
+        gradient: "linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%)",
+        synopsis: "A deep-space salvage crew discovers an abandoned research vessel carrying a quantum core capable of rewriting planetary timelines.",
+        files: [
+          { label: "480p BluRay [390 MB]", detail: "Dual Audio [Hindi-Eng] • ESubs • MKV" },
+          { label: "720p BluRay [980 MB]", detail: "Dual Audio [Hindi-Eng] • ESubs • MKV" },
+          { label: "1080p BluRay [2.2 GB]", detail: "Dual Audio [Hindi-Eng] • 6CH Audio" }
+        ]
+      },
+      {
+        id: 5,
+        fullTitle: "Download Raaz-e-Dilli (2026) Hindi Bollywood Full Movie WEB-DL 480p [410MB] | 720p [1.05GB] | 1080p [2.3GB]",
+        shortTitle: "Raaz-e-Dilli",
+        monogram: "RED 26",
+        year: "2026",
+        rating: 7.9,
+        categories: ["Bollywood", "1080p BluRay"],
+        genre: "Thriller",
+        audio: "Hindi (Original)",
+        print: "WEB-DL",
+        resolutions: ["480p", "720p", "1080p"],
+        gradient: "linear-gradient(135deg, #18181b 0%, #7f1d1d 100%)",
+        synopsis: "An investigative journalist uncovers a decades-old conspiracy hidden inside the archives of Old Delhi.",
+        files: [
+          { label: "480p WEB-DL [410 MB]", detail: "Hindi Original • ESubs • MKV" },
+          { label: "720p WEB-DL [1.05 GB]", detail: "Hindi Original • ESubs • MKV" },
+          { label: "1080p WEB-DL [2.3 GB]", detail: "Hindi DD5.1 • ESubs • MKV" }
+        ]
+      },
+      {
+        id: 6,
+        fullTitle: "Download Vikramaditya: Warrior King (2025) Hindi Dubbed South Movie BluRay 480p [460MB] | 720p [1.2GB] | 1080p [2.6GB]",
+        shortTitle: "Vikramaditya",
+        monogram: "VK 25",
+        year: "2025",
+        rating: 8.5,
+        categories: ["South Hindi Dubbed", "Dual Audio", "1080p BluRay"],
+        genre: "Drama",
+        audio: "Hindi + Tamil",
+        print: "BluRay",
+        resolutions: ["480p", "720p", "1080p"],
+        gradient: "linear-gradient(135deg, #064e3b 0%, #047857 100%)",
+        synopsis: "Set in the 14th century, a legendary general defends his kingdom against invading forces through unmatched strategy.",
+        files: [
+          { label: "480p BluRay [460 MB]", detail: "Hindi Dubbed • ESubs • MKV" },
+          { label: "720p BluRay [1.2 GB]", detail: "Hindi + Tamil • ESubs • MKV" },
+          { label: "1080p BluRay [2.6 GB]", detail: "Hindi + Tamil • Full HD" }
+        ]
+      },
+      {
+        id: 7,
+        fullTitle: "Download Dark Cipher (Season 1) Dual Audio [Hindi-English] Complete Web Series 720p [1.8GB] | 1080p [3.9GB]",
+        shortTitle: "Dark Cipher S01",
+        monogram: "DC S1",
+        year: "2025",
+        rating: 8.6,
+        categories: ["Web Series", "Dual Audio", "Hollywood Hindi"],
+        genre: "Thriller",
+        audio: "Hindi + English",
+        print: "WEB-DL",
+        resolutions: ["720p", "1080p"],
+        gradient: "linear-gradient(135deg, #0f172a 0%, #0369a1 100%)",
+        synopsis: "A cryptographer decodes a mysterious broadcast that predicts major world events 24 hours before they occur.",
+        files: [
+          { label: "720p Season 1 Pack [1.8 GB]", detail: "All 6 Episodes • Dual Audio • MKV" },
+          { label: "1080p Season 1 Pack [3.9 GB]", detail: "All 6 Episodes • Dual Audio • MKV" }
+        ]
+      },
+      {
+        id: 8,
+        fullTitle: "Download Ghar Wapsi Express (2024) Hindi Bollywood Comedy Drama BluRay 480p [360MB] | 720p [920MB] | 1080p [1.9GB]",
+        shortTitle: "Ghar Wapsi Express",
+        monogram: "GWE",
+        year: "2024",
+        rating: 7.8,
+        categories: ["Bollywood"],
+        genre: "Comedy",
+        audio: "Hindi (Original)",
+        print: "BluRay",
+        resolutions: ["480p", "720p", "1080p"],
+        gradient: "linear-gradient(135deg, #4c1d95 0%, #7c3aed 100%)",
+        synopsis: "Three estranged siblings embark on a chaotic cross-country train journey to attend their grandfather's milestone celebration.",
+        files: [
+          { label: "480p BluRay [360 MB]", detail: "Hindi • ESubs • MKV" },
+          { label: "720p BluRay [920 MB]", detail: "Hindi • ESubs • MKV" },
+          { label: "1080p BluRay [1.9 GB]", detail: "Hindi DD5.1 • ESubs • MKV" }
+        ]
+      }
+    ];
+
+    let activeCategory = "All";
+    let showSavedOnly = false;
+    let currentPage = 1;
+    const itemsPerPage = 8;
+    let savedIds = JSON.parse(localStorage.getItem("bollyflix_saved") || "[]");
+
+    function updateSavedCounter() {
+      document.getElementById("savedCount").textContent = savedIds.length;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toastMsg");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2600);
+    }
+
+    function toggleSave(id, event) {
+      if (event) event.stopPropagation();
+      const idx = savedIds.indexOf(id);
+      if (idx === -1) {
+        savedIds.push(id);
+        showToast("Added to your Saved List");
+      } else {
+        savedIds.splice(idx, 1);
+        showToast("Removed from Saved List");
+      }
+      localStorage.setItem("bollyflix_saved", JSON.stringify(savedIds));
+      updateSavedCounter();
+      applyFilters();
+    }
+
+    function toggleWatchlistView() {
+      showSavedOnly = !showSavedOnly;
+      const btn = document.getElementById("watchlistBtn");
+      btn.classList.toggle("active", showSavedOnly);
+      currentPage = 1;
+      applyFilters();
+    }
+
+    function toggleMobileNav() {
+      document.getElementById("navLinks").classList.toggle("open");
+    }
+
+    function selectCategory(cat, el) {
+      activeCategory = cat;
+      showSavedOnly = false;
+      document.getElementById("watchlistBtn").classList.remove("active");
+      currentPage = 1;
+
+      document.querySelectorAll(".cat-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-cat") === cat);
+      });
+
+      document.querySelectorAll(".nav-links a").forEach(link => {
+        link.classList.remove("active");
+      });
+      if (el && el.tagName === "A") {
+        el.classList.add("active");
+      }
+
+      document.getElementById("navLinks").classList.remove("open");
+      applyFilters();
+    }
+
+    function handleSearchInput() {
+      const val = document.getElementById("searchInput").value;
+      document.getElementById("clearSearchBtn").style.display = val ? "inline-block" : "none";
+      currentPage = 1;
+      applyFilters();
+    }
+
+    function clearSearch() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").style.display = "none";
+      currentPage = 1;
+      applyFilters();
+    }
+
+    function resetAll() {
+      activeCategory = "All";
+      showSavedOnly = false;
+      currentPage = 1;
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").style.display = "none";
+      document.getElementById("genreFilter").value = "All";
+      document.getElementById("yearFilter").value = "All";
+      document.getElementById("qualityFilter").value = "All";
+      document.getElementById("sortFilter").value = "latest";
+      document.getElementById("watchlistBtn").classList.remove("active");
+
+      document.querySelectorAll(".cat-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-cat") === "All");
+      });
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const genre = document.getElementById("genreFilter").value;
+      const year = document.getElementById("yearFilter").value;
+      const quality = document.getElementById("qualityFilter").value;
+      const sort = document.getElementById("sortFilter").value;
+
+      let filtered = catalog.filter(item => {
+        if (showSavedOnly && !savedIds.includes(item.id)) return false;
+        if (activeCategory !== "All" && !item.categories.includes(activeCategory)) return false;
+        if (genre !== "All" && item.genre !== genre) return false;
+        if (year !== "All" && item.year !== year) return false;
+        if (quality !== "All") {
+          const matchesRes = item.resolutions.includes(quality);
+          const matchesPrint = item.print === quality;
+          if (!matchesRes && !matchesPrint) return false;
+        }
+        if (query) {
+          const haystack = `${item.fullTitle} ${item.genre} ${item.audio} ${item.categories.join(" ")}`.toLowerCase();
+          if (!haystack.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (sort === "rating") {
+        filtered.sort((a, b) => b.rating - a.rating);
+      } else if (sort === "year") {
+        filtered.sort((a, b) => Number(b.year) - Number(a.year));
+      } else if (sort === "az") {
+        filtered.sort((a, b) => a.shortTitle.localeCompare(b.shortTitle));
+      }
+
+      const heading = document.getElementById("gridHeading");
+      if (showSavedOnly) {
+        heading.textContent = "Your Saved Movies & Web Series";
+      } else if (activeCategory !== "All") {
+        heading.textContent = `${activeCategory} Releases`;
+      } else {
+        heading.textContent = "Latest HD Movies & Dual Audio Releases";
+      }
+
+      renderGrid(filtered);
+    }
+
+    function renderGrid(items) {
+      const grid = document.getElementById("movieGrid");
+      const countEl = document.getElementById("resultsCount");
+      countEl.textContent = `Showing ${items.length} title${items.length === 1 ? "" : "s"}`;
+
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 3rem 1rem; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px;">
+            <h3 style="margin-bottom: 0.5rem;">No matching files found</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Try clearing your search filters or request the title using the form below.</p>
+            <button class="search-btn" onclick="resetAll()">Show All Releases</button>
+          </div>
+        `;
+        document.getElementById("paginationControls").innerHTML = "";
+        return;
+      }
+
+      const totalPages = Math.ceil(items.length / itemsPerPage);
+      if (currentPage > totalPages) currentPage = 1;
+      const start = (currentPage - 1) * itemsPerPage;
+      const paginated = items.slice(start, start + itemsPerPage);
+
+      grid.innerHTML = paginated.map(movie => {
+        const isSaved = savedIds.includes(movie.id);
+        return `
+          <article class="movie-card">
+            <div class="poster-box" style="background: ${movie.gradient};" onclick="openMovieModal(${movie.id})">
+              <div class="poster-top">
+                <span class="quality-tag">${movie.print} • ${movie.resolutions[movie.resolutions.length - 1]}</span>
+                <button class="save-btn ${isSaved ? "saved" : ""}" onclick="toggleSave(${movie.id}, event)" title="${isSaved ? "Remove from Saved" : "Save Title"}">
+                  &#9733;
+                </button>
+              </div>
+              <div class="poster-center-art">
+                <div class="poster-monogram">${movie.monogram}</div>
+                <div class="poster-sub">${movie.genre} • ${movie.year}</div>
+              </div>
+              <div class="poster-bottom">
+                <span class="audio-pill">${movie.audio.split("+")[0].trim()}</span>
+                <span class="imdb-pill">IMDb ${movie.rating}</span>
+              </div>
+            </div>
+            <div class="card-content">
+              <h2 class="card-title" onclick="openMovieModal(${movie.id})">${movie.fullTitle}</h2>
+              <div>
+                <div class="card-tags">
+                  <span>${movie.year}</span>
+                  <span>${movie.genre}</span>
+                  <span>${movie.resolutions.join("/")}</span>
+                </div>
+                <button class="card-action-btn" onclick="openMovieModal(${movie.id})">Get Download Links</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      renderPagination(totalPages);
+    }
+
+    function renderPagination(totalPages) {
+      const container = document.getElementById("paginationControls");
+      if (totalPages <= 1) {
+        container.innerHTML = "";
+        return;
+      }
+
+      let html = `<button class="page-btn" ${currentPage === 1 ? "disabled" : ""} onclick="changePage(${currentPage - 1})">&laquo; Prev</button>`;
+      for (let i = 1; i <= totalPages; i++) {
+        html += `<button class="page-btn ${i === currentPage ? "active" : ""}" onclick="changePage(${i})">${i}</button>`;
+      }
+      html += `<button class="page-btn" ${currentPage === totalPages ? "disabled" : ""} onclick="changePage(${currentPage + 1})">Next &raquo;</button>`;
+      container.innerHTML = html;
+    }
+
+    function changePage(page) {
+      currentPage = page;
+      applyFilters();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openMovieModal(id) {
+      const movie = catalog.find(m => m.id === id);
+      if (!movie) return;
+
+      const modalBody = document.getElementById("modalBody");
+      modalBody.innerHTML = `
+        <h2 class="modal-header-title">${movie.fullTitle}</h2>
+        <div class="modal-specs">
+          <div><strong>Release Year:</strong> ${movie.year}</div>
+          <div><strong>IMDb Rating:</strong> ${movie.rating}/10</div>
+          <div><strong>Genre:</strong> ${movie.genre}</div>
+          <div><strong>Audio Track:</strong> ${movie.audio}</div>
+          <div><strong>Print Source:</strong> ${movie.print}</div>
+          <div><strong>Format:</strong> MKV / x264 / HEVC</div>
+        </div>
+        <p class="modal-synopsis">${movie.synopsis}</p>
+        <div class="dl-options-title">Direct High-Speed File Links</div>
+        <div class="dl-tier-list">
+          ${movie.files.map(file => `
+            <div class="dl-tier">
+              <div class="dl-tier-info">
+                ${file.label}
+                <small>${file.detail}</small>
+              </div>
+              <div class="dl-server-btns">
+                <button class="server-btn" onclick="triggerFileDownload('${movie.shortTitle}', '${file.label}', 'Fast Server 1')">G-Direct</button>
+                <button class="server-btn mirror" onclick="triggerFileDownload('${movie.shortTitle}', '${file.label}', 'Mirror Server 2')">Mirror Link</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      document.getElementById("movieModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("movieModal").classList.remove("open");
+    }
+
+    function closeModalOnBackdrop(event) {
+      if (event.target.id === "movieModal") {
+        closeModal();
+      }
+    }
+
+    function triggerFileDownload(title, label, server) {
+      showToast(`Preparing ${title} (${label}) via ${server}...`);
+    }
+
+    function submitRequest(event) {
+      event.preventDefault();
+      const titleInput = document.getElementById("reqTitle");
+      const feedback = document.getElementById("reqFeedback");
+      feedback.style.display = "block";
+      showToast(`File request submitted for "${titleInput.value}"`);
+      titleInput.value = "";
+      setTimeout(() => {
+        feedback.style.display = "none";
+      }, 4500);
+    }
+
+    // Initialize Page
+    updateSavedCounter();
+    applyFilters();
+  </script>
+</body>
+</html>
